@@ -1,7 +1,10 @@
 backend:
-  name: git-gateway
+  name: github
   repo: testerramsa5-create/ramsalesconsultant.com
   branch: main
+  # To enable editor sign-in via GitHub OAuth you should create a GitHub OAuth App
+  # and set its Authorization callback URL to: https://<your-site-domain>/admin/
+  # Optionally set auth_scope to 'repo' or 'public_repo' if needed.
 
 media_folder: "images/uploads" # where uploaded files go in the repo
 public_folder: "/images/uploads" # how they are referenced in the site

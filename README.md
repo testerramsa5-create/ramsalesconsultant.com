@@ -62,6 +62,39 @@ The website uses Razorpay for payment processing. Configure your Razorpay creden
 
 This project is proprietary software owned by Ram Sales Consultant.
 
+## Netlify CMS (GitHub backend) + HostingRaja deployment 🔧
+
+This repo includes an `admin/` folder configured to use the **GitHub backend** for Netlify CMS so you can edit blog posts directly in the repository.
+
+Steps to enable editing and automatic deploy to HostingRaja:
+
+1. Create a GitHub OAuth App
+   - Go to Settings → Developer settings → OAuth Apps → New OAuth App
+   - Set **Application name** (e.g., "Ram Sales CMS")
+   - **Homepage URL:** https://<your-site-domain>/
+   - **Authorization callback URL:** https://<your-site-domain>/admin/
+   - Note the **Client ID** and **Client Secret** (you will need the Client ID in the CMS config if requested; the Secret must remain private).
+
+2. Update `admin/config.yml` (already set to use GitHub backend). If your OAuth setup requires a `client_id`, add it under `backend`.
+
+3. Add required repository secrets in GitHub (Settings → Secrets & variables → Actions):
+   - `FTP_HOST` - your HostingRaja FTP hostname
+   - `FTP_USERNAME` - FTP username
+   - `FTP_PASSWORD` - FTP password
+   - `FTP_PORT` - optional (default 21)
+   - `FTP_SERVER_DIR` - remote directory to upload site files (e.g., `/public_html/`)
+
+4. The repository contains a GitHub Actions workflow at `.github/workflows/deploy-hostingraja.yml` that runs on pushes to `main` and will deploy site files to HostingRaja using FTP.
+
+5. Workflow behavior
+   - When the CMS updates content it will commit to the repo. When commits arrive on `main`, GitHub Actions deploys the site over FTP.
+
+Notes & Alternatives:
+- If you'd rather host on Netlify, you can use Netlify Identity + Git Gateway for a simpler editor setup and automatic builds.
+- If your GitHub OAuth needs a proxy or special configuration, follow Netlify CMS's official docs (https://www.netlifycms.org/docs/github-backend/).
+
+---
+
 ## Contact
 
 For inquiries and business opportunities, please visit the website's contact information.
