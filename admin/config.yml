@@ -1,0 +1,19 @@
+backend:
+  name: git-gateway
+  repo: testerramsa5-create/ramsalesconsultant.com
+  branch: main
+
+media_folder: "images/uploads" # where uploaded files go in the repo
+public_folder: "/images/uploads" # how they are referenced in the site
+
+collections:
+  - name: "blog"
+    label: "Blog"
+    folder: "blog"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Body", name: "body", widget: "markdown" }
